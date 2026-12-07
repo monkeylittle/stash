@@ -45,3 +45,25 @@ document.querySelectorAll('.yt-play').forEach(b=>b.addEventListener('click',()=>
  f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&playsinline=1&rel=0&controls=0';
  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label').replace('Play video: ','');
  const w=document.createElement('div');w.className='yt-play on';w.appendChild(f);b.replaceWith(w)}));
+// Google Analytics: nothing is requested from Google until the visitor accepts, and only on the live site.
+const box=document.querySelector('.consent');
+if(box){
+const key='ga-consent',id=box.dataset.ga;
+const read=()=>{try{return localStorage.getItem(key)}catch(e){return null}};
+const load=()=>{
+ if(!/(^|\.)katieturner\.ie$/.test(location.hostname)||window.gtag)return;
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+ gtag('js',new Date());gtag('config',id);
+ const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s)};
+const choose=v=>{
+ try{localStorage.setItem(key,v)}catch(e){}
+ box.hidden=true;
+ if(v==='yes'){window['ga-disable-'+id]=false;load();return}
+ // Declined or withdrawn: stop tracking and remove any analytics cookies.
+ window['ga-disable-'+id]=true;
+ document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^_ga/.test(n)).forEach(n=>
+  ['','; domain=.katieturner.ie'].forEach(d=>document.cookie=n+'=; Max-Age=0; path=/'+d))};
+box.querySelectorAll('[data-consent]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.consent)));
+document.querySelector('.consent-open')?.addEventListener('click',()=>{box.hidden=false});
+if(read()==='yes')load();else if(read()===null)box.hidden=false;
+}

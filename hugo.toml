@@ -4,6 +4,8 @@ languageCode = "en-IE"
 timeZone = "Europe/Dublin"
 summaryLength = 30
 [params]
+  # Google Analytics ID. Only loads on katieturner.ie, and only after the visitor accepts.
+  gaID = "G-XRJ1R9WY12"
   tagline = "Irish cyclist. Racing road, track and cyclocross."
   email = "hello@katieturner.ie"
   instagram = "https://www.instagram.com/katieturner_ie/"

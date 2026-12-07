@@ -9,6 +9,6 @@
       <a href="{{ site.Params.strava }}">Strava</a>
       <a href="mailto:{{ site.Params.email }}">Email</a>
     </div>
-    <p class="small">&copy; {{ now.Year }} Katie Turner</p>
+    <p class="small">&copy; {{ now.Year }} Katie Turner{{ if site.Params.gaID }} &middot; <button type="button" class="consent-open">Cookie settings</button>{{ end }}</p>
   </div>
 </footer>

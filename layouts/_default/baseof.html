@@ -16,6 +16,10 @@
   {{ partial "header.html" . }}
   <main>{{ block "main" . }}{{ end }}</main>
   {{ partial "footer.html" . }}
+  {{ with site.Params.gaID }}<aside class="consent" data-ga="{{ . }}" aria-label="Cookie consent" hidden>
+    <p>Can I use Google Analytics cookies to see how many people visit and which pages they read?</p>
+    <div><button type="button" data-consent="no">Decline</button><button type="button" data-consent="yes">Accept</button></div>
+  </aside>{{ end }}
   <script src="/js/site.js?v={{ substr (readFile "static/js/site.js" | md5) 0 8 }}" defer></script>
 </body>
 </html>
