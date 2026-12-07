@@ -2,7 +2,7 @@
 title: "Thank you, WOOP Girls"
 date: 2026-12-07
 photos: "2026_12_07_"
-hero: "gallery/2026_12_07_woop_girls_3.jpg"
+hero: "gallery/2026_12_07_woop_girls_7.jpg"
 heroAlt: "The WOOP Girls team in pink kit on the rocks by the sea in Torrevieja"
 ogAnchor: "center"
 heroPos: "41%"
