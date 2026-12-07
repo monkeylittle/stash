@@ -90,3 +90,4 @@ h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:var(--hw)}h2{font-size:clamp(1
 .consent-open{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .elsewhere{list-style:none;margin:1em 0;padding:0}.elsewhere a{display:flex;width:max-content;max-width:100%;align-items:center;gap:10px}.elsewhere svg{flex:none;width:18px;height:18px;color:var(--accent)}
 .site-footer .links a{display:flex;align-items:center;gap:8px}.site-footer .links svg{flex:none;width:18px;height:18px;color:var(--accent)}
+.site-footer .small{color:#b9c0d4}
