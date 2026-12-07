@@ -15,7 +15,11 @@
   </form>
   <div>
     <h3>Elsewhere</h3>
-    <p><a href="{{ site.Params.instagram }}">Instagram</a><br><a href="{{ site.Params.strava }}">Strava</a><br><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    <ul class="elsewhere">
+      <li><a href="{{ site.Params.instagram }}">{{ partial "icon.html" "instagram" }}Instagram</a></li>
+      <li><a href="{{ site.Params.strava }}">{{ partial "icon.html" "strava" }}Strava</a></li>
+      <li><a href="mailto:{{ site.Params.email }}">{{ partial "icon.html" "email" }}{{ site.Params.email }}</a></li>
+    </ul>
   </div>
 </section>
 {{ end }}
