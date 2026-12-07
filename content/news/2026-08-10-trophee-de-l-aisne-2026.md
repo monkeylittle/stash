@@ -7,6 +7,7 @@ heroAlt: "Katie Turner on the podium at the Trophée de l’Aisne, August 2026"
 heroPos: "46%"
 heroFade: "25%"
 heroShift: "-10%"
+ogAnchor: "center"
 ---
 I was back at the Trophée de l'Aisne in France, and I came home second overall again. This time I was just four points off the winner. It was a great way to follow up on my second place last year.
 

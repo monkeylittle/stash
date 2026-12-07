@@ -3,6 +3,9 @@ title = "Katie Turner"
 languageCode = "en-IE"
 timeZone = "Europe/Dublin"
 summaryLength = 30
+enableRobotsTXT = true
+# No tag or category pages: they would be empty and listed in the sitemap.
+disableKinds = ["taxonomy", "term"]
 [params]
   # Google Analytics ID. Only loads on katieturner.ie, and only after the visitor accepts.
   gaID = "G-XRJ1R9WY12"

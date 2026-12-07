@@ -2,6 +2,7 @@
 title: "About me"
 hero: "gallery/2025_06_08_eyof_media_day_8.png"
 heroAlt: "Katie Turner at the EYOF media day"
+ogAnchor: "top"
 lead: "I race road, track and cyclocross, and I want to find out how far all three can take me."
 ---
 I’m Katie, a cyclist from Dublin, and in 2027 I’ll be racing for [Acrog-Tormans Balen BC](https://acrog-tormans.be), a youth cycling club in Mol, Belgium. I began my journey attending the Sunday morning youth sessions in Corkagh Park organised by my local club.  As I watched the older riders move from the park races to the road and I knew I wanted to follow in their footsteps. I’ve been chasing them ever since.

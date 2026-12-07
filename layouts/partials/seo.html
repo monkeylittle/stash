@@ -1,0 +1,41 @@
+{{- /* Canonical URL, description, social preview (Open Graph / Twitter) and structured data. */ -}}
+{{- $desc := .Params.description | default .Params.lead -}}
+{{- if .IsHome }}{{ $desc = $desc | default .Params.intro }}{{ end -}}
+{{- if and (not $desc) .IsPage }}{{ $desc = .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 }}{{ end -}}
+{{- $desc = $desc | default site.Params.tagline | htmlUnescape -}}
+{{- /* Preview image: the page's header photo, else its first event photo, else the home page photo. */ -}}
+{{- $src := .Params.hero -}}
+{{- if not $src }}{{ $src = partial "post-cover.html" . }}{{ end -}}
+{{- $alt := .Params.heroAlt | default .Title -}}
+{{- if not $src }}{{ $src = "gallery/2025_06_08_eyof_media_day_11.png" }}{{ $alt = "Katie Turner holding up a wheel" }}{{ end -}}
+{{- $img := resources.Get (printf "img/%s" $src) -}}
+{{- if not $img }}{{ errorf "Image not found: assets/img/%s" $src }}{{ end -}}
+{{- /* Tall photos are cropped from the top so heads aren't cut off; `ogAnchor` overrides per page. */ -}}
+{{- $anchor := .Params.ogAnchor | default (cond (gt $img.Height $img.Width) "top" "smart") -}}
+{{- $og := $img.Fill (printf "1200x630 jpg q82 %s" $anchor) -}}
+{{- $isPost := and .IsPage (eq .Section "news") -}}
+{{- $title := cond .IsHome (printf "%s | %s" site.Title site.Params.tagline) .Title }}
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ if or .Params.noindex (eq .Kind "404") }}<meta name="robots" content="noindex">{{ end }}
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:locale" content="en_IE">
+  <meta property="og:type" content="{{ if $isPost }}article{{ else }}website{{ end }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $og.Permalink }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ $alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+{{- $person := dict "@type" "Person" "@id" (printf "%s#katie" site.Home.Permalink) "name" "Katie Turner" "url" site.Home.Permalink -}}
+{{- if or .IsHome $isPost -}}
+  {{- $data := dict -}}
+  {{- if .IsHome -}}
+    {{- $data = merge $person (dict "@context" "https://schema.org" "description" site.Params.tagline "image" $og.Permalink "jobTitle" "Cyclist" "nationality" (dict "@type" "Country" "name" "Ireland") "sameAs" (slice site.Params.instagram site.Params.strava)) -}}
+  {{- else -}}
+    {{- $data = dict "@context" "https://schema.org" "@type" "NewsArticle" "headline" .Title "description" $desc "datePublished" (.Date.Format "2006-01-02") "image" (slice $og.Permalink) "mainEntityOfPage" .Permalink "author" $person "about" $person -}}
+  {{- end }}
+  <script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
+{{- end }}
