@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ with .Params.hero }}{{ partial "page-hero.html" (dict "title" $.Title "lead" ($.Params.lead | default "") "src" . "alt" ($.Params.heroAlt | default "") "blend" $.Params.heroBlend "pos" $.Params.heroPos "fade" $.Params.heroFade "shift" $.Params.heroShift) }}{{ else }}<section class="page-head"><div class="wrap">
+{{ with .Params.hero }}{{ partial "page-hero.html" (dict "title" $.Title "lead" ($.Params.lead | default "") "src" . "alt" ($.Params.heroAlt | default "") "blend" $.Params.heroBlend "pos" $.Params.heroPos "fade" $.Params.heroFade "fadeFrom" $.Params.heroFadeFrom "shift" $.Params.heroShift) }}{{ else }}<section class="page-head"><div class="wrap">
   <h1>{{ .Title }}</h1>
   {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
 </div></section>{{ end }}
